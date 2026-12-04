@@ -305,13 +305,32 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ===== 手機版 RWD 跑版修正 ===== */
-.filter-grid > .field {
+.filter-grid > .field,
+.form-grid > .field {
   min-width: 0;
 }
 
-.filter-grid input[type="month"],
-.filter-grid input[type="date"],
-.filter-grid select {
+input[type="month"],
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 43px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+input[type="month"]::-webkit-date-and-time-value,
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.filter-grid select,
+.form-grid select {
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -336,37 +355,44 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 430px) {
+  /* 0. 防止寵物卡片「餵食 · 剩餘 0 份」按鈕折行 */
+  .feed-button {
+    white-space: nowrap;
+    padding-inline: 10px;
+    font-size: 12.5px;
+  }
+
   /* 1. 首頁三張統計白框：微調內距與字級，確保標題與副標單行不換行 */
   .summary-grid {
-    gap: 6px;
+    gap: 5px;
   }
 
   .summary-card {
-    padding: 10px 7px;
+    padding: 10px 6px;
     min-width: 0;
   }
 
   .summary-top {
-    gap: 3px;
-    font-size: 11.5px;
+    gap: 2px;
+    font-size: 11px;
     white-space: nowrap;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 
   .summary-icon {
-    width: 22px;
-    height: 22px;
-    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
     flex-shrink: 0;
   }
 
   .summary-sub {
-    font-size: 11px;
+    font-size: 10.5px;
     white-space: nowrap;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 
-  /* 2. 收支明細：讓「月份」與「分類」各自獨立一列，避免 iOS 日期框重疊 */
+  /* 2. 收支明細：讓「月份」與「分類」各自獨立一列，避免 iOS 日期框過擠 */
   .filter-grid > .field:first-child,
   .filter-grid > .field:nth-child(4) {
     grid-column: 1 / -1;
