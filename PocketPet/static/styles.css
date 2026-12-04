@@ -303,58 +303,72 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
 /* ===== 手機版 RWD 跑版修正 ===== */
-input[type="month"],
-input[type="date"],
-select {
+.filter-grid > .field {
+  min-width: 0;
+}
+
+.filter-grid input[type="month"],
+.filter-grid input[type="date"],
+.filter-grid select {
   width: 100%;
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
 }
 
-@media (max-width: 640px) {
-  /* 1. 修正收支明細右上角「+ 新增記錄」等按鈕被左側文字擠壓換行 */
-  main button {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  main div:has(> div):has(> button) {
-    gap: 0.75rem;
+@media (max-width: 780px) {
+  /* 修正收支明細右上角「+ 新增記錄」按鈕被左側文字擠壓換行 */
+  .section-heading {
     align-items: center;
+    gap: 10px;
   }
 
-  /* 2. 首頁三張統計白框：調整內距、字級與圖示比例，確保單行顯示 */
-  main .grid-cols-3 {
-    gap: 0.4rem;
-  }
-
-  main .grid-cols-3 > div {
-    padding: 0.6rem 0.5rem;
+  .section-heading > div {
     min-width: 0;
   }
 
-  main .grid-cols-3 > div p,
-  main .grid-cols-3 > div span {
-    font-size: 0.72rem;
+  .section-heading .button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  /* 1. 首頁三張統計白框：微調內距與字級，確保標題與副標單行不換行 */
+  .summary-grid {
+    gap: 6px;
+  }
+
+  .summary-card {
+    padding: 10px 7px;
+    min-width: 0;
+  }
+
+  .summary-top {
+    gap: 3px;
+    font-size: 11.5px;
     white-space: nowrap;
     letter-spacing: -0.02em;
   }
 
-  main .grid-cols-3 > div svg {
-    width: 15px;
-    height: 15px;
+  .summary-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
     flex-shrink: 0;
   }
 
-  /* 3. 收支明細：讓「月份」與「類型」各自獨立一列，避免 iOS 日期框重疊 */
-  main .grid-cols-2 > div {
-    min-width: 0;
+  .summary-sub {
+    font-size: 11px;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
   }
 
-  main .grid-cols-2:has(input[type="month"]) {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
+  /* 2. 收支明細：讓「月份」與「分類」各自獨立一列，避免 iOS 日期框重疊 */
+  .filter-grid > .field:first-child,
+  .filter-grid > .field:nth-child(4) {
+    grid-column: 1 / -1;
   }
 }
