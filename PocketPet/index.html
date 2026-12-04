@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF9FA">
+  <meta name="description" content="輕鬆記下每筆收支，照顧你的錢包守護萌寵。">
+  <title>肉球帳本🐾📒・PocketPet</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/pet-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主要導覽">
+      <a class="brand flex items-center gap-3" href="#overview" aria-label="收支簿首頁">
+        <span class="brand-mark" aria-hidden="true">🐾</span>
+        <span><strong>肉球帳本🐾📒</strong><small>PocketPet</small></span>
+      </a>
+      <nav id="side-nav" class="nav-list"></nav>
+      <div class="sidebar-note"><span class="tiny-sparkle">🐾</span><p>每一筆小進帳，<br>都是給自己的小禮物。</p></div>
+      <div class="sidebar-footer"><span class="privacy-dot"></span>資料只儲存在這台裝置</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar flex items-center justify-between">
+        <div><p class="eyebrow" id="today-label"></p><h1 id="page-title">總覽</h1></div>
+        <div class="top-actions flex items-center gap-2"><button class="button button-secondary desktop-only" id="export-shortcut" type="button"><i data-lucide="download">↓</i><span>備份資料</span></button><button class="button button-primary" id="add-entry" type="button"><i data-lucide="plus">＋</i><span>新增記錄</span></button></div>
+      </header>
+      <div id="page-content" class="page-content"></div>
+    </main>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="底部導覽"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

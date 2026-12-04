@@ -1,0 +1,11 @@
+{
+  "name": "肉球帳本🐾・PocketPet",
+  "short_name": "肉球帳本🐾",
+  "description": "輕鬆記下每筆收支，照顧你的錢包守護萌寵。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF9FA",
+  "theme_color": "#FAF9FA",
+  "icons": [{"src":"/pet-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
