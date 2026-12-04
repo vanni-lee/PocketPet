@@ -1,5 +1,5 @@
-const CACHE_NAME = "PocketPet_v3";
-const APP_SHELL = ["/", "/index.html", "/styles.css?v=3", "/app.js", "/manifest.webmanifest", "/pet-icon.svg", "/pets/puppy.png", "/pets/kitten.png", "/static/images/dog_idle.png", "/static/images/dog_wave.png", "/static/images/dog_feed.png", "/static/images/dog_jump.png", "/static/images/cat_idle.png", "/static/images/cat_wave.png", "/static/images/cat_feed.png", "/static/images/cat_jump.png"];
+const CACHE_NAME = "PocketPet_v4";
+const APP_SHELL = ["/", "/index.html", "/styles.css?v=4", "/app.js", "/manifest.webmanifest", "/pet-icon.svg", "/pets/puppy.png", "/pets/kitten.png", "/static/images/dog_idle.png", "/static/images/dog_wave.png", "/static/images/dog_feed.png", "/static/images/dog_jump.png", "/static/images/cat_idle.png", "/static/images/cat_wave.png", "/static/images/cat_feed.png", "/static/images/cat_jump.png"];
 const APP_SHELL_PATHS = new Set(APP_SHELL);
 
 self.addEventListener("install", (event) => {
